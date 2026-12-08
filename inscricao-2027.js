@@ -72,7 +72,7 @@
     <div id="insc-passo2" hidden>
       <span class="rotulo">Pagamento</span>
       <h2 id="insc-ola">Falta pouco!</h2>
-      <p class="apoio">Escolha como prefere pagar. Com o pagamento feito, sua vaga está garantida e o link da aula chega no seu WhatsApp e no seu e-mail.</p>
+      <p class="apoio">Escolha como prefere pagar. Após efetuar o pagamento, a sua inscrição está garantida e o link da aula chega no seu WhatsApp e no seu e-mail.</p>
       <div class="resumo"><span>O ano que quero viver · 11/01/2027</span><strong>${VALOR}</strong></div>
       <div class="opcoes">
         <a class="btn" id="insc-cartao" href="${LINK_CARTAO}" target="_blank" rel="noopener">Pagar com cartão de crédito</a>
@@ -81,7 +81,7 @@
           <small>Chave Pix</small>
           <code id="insc-chave">${CHAVE_PIX}</code>
           <button class="btn linha copiar" type="button" id="insc-copiar">Copiar chave</button>
-          <p>Valor: <strong>${VALOR}</strong>. Pagou, está garantida! Perto da aula, você recebe o link de acesso no seu WhatsApp e no seu e-mail.</p>
+          <p>Valor: <strong>${VALOR}</strong>. Após efetuar o pagamento, a sua inscrição está garantida. Perto da aula, você recebe o link de acesso no seu WhatsApp e no seu e-mail.</p>
         </div>
       </div>
     </div>
