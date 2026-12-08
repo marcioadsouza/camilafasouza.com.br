@@ -217,12 +217,15 @@ footer .aviso{max-width:34em;margin:22px auto 0;font-size:.8rem;letter-spacing:0
 <section class="destaques" aria-label="Próximos encontros">
   <div class="wrap">
     <div class="dest-grid">
-      <a class="dest reveal" href="2027/">
+      <div class="dest reveal">
         <span class="rotulo">Aula online · 11 de janeiro de 2027</span>
         <h3>O ano que <em>quero viver</em></h3>
         <p>Uma aula ao vivo para fechar 2026 com gentileza e começar 2027 com o seu ano no papel. R$ 49,90.</p>
-        <span class="btn">Garantir minha vaga</span>
-      </a>
+        <div class="dest-acoes">
+          <button class="btn" type="button" data-inscricao>Garantir minha vaga</button>
+          <a class="dest-link" href="2027/">Conheça a aula →</a>
+        </div>
+      </div>
       <div class="dest reveal">
         <span class="rotulo">Experiência presencial · 2027</span>
         <h3>Porvir, <em>segunda edição</em></h3>
@@ -429,5 +432,6 @@ const ENDPOINT = "https://script.google.com/macros/s/AKfycbwD0TfS4apaDp7LbPY3WYR
     document.getElementById('lp-form-area').hidden=true;document.getElementById('lp-sucesso').hidden=false;});
 })();
 </script>
+<script src="inscricao-2027.js" defer></script>
 </body>
 </html>
