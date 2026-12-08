@@ -129,6 +129,18 @@ h2 em{font-style:italic}
 .breve h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:.4em 0 .5em}
 .breve p{color:var(--cafe-2);max-width:30em;margin:0 auto 30px}
 
+/* destaques */
+.destaques{padding:0 0 90px}
+.dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dest{position:relative;display:flex;flex-direction:column;background:var(--bege-2);border:1px solid rgba(196,164,122,.6);border-radius:4px;padding:34px 32px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.dest:hover{transform:translateY(-3px);box-shadow:0 18px 40px -26px rgba(74,52,38,.55)}
+.dest .rotulo{font-size:.64rem;color:var(--oliva)}
+.dest h3{font-size:1.7rem;margin:.35em 0 .3em}
+.dest h3 em{font-style:italic}
+.dest p{color:var(--cafe-2);font-size:.96rem;flex:1;margin-bottom:22px}
+.dest .btn{align-self:flex-start}
+@media (max-width:720px){.dest-grid{grid-template-columns:1fr}.dest{padding:28px 24px}.dest .btn{align-self:stretch}}
+
 footer{text-align:center;padding:60px 0 70px}
 footer .marca{display:inline-block;margin-bottom:14px}
 footer p{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cafe-2)}
@@ -170,6 +182,25 @@ footer .aviso{max-width:34em;margin:22px auto 0;font-size:.8rem;letter-spacing:0
     <div class="foto-arco reveal">
       <img src="img/camila-bege.webp" alt="Camila Souza sorrindo, de blusa bege" width="900" height="1198">
       <div class="selo"><b>17 mil+</b>pessoas no Instagram</div>
+    </div>
+  </div>
+</section>
+
+<section class="destaques" aria-label="Próximos encontros">
+  <div class="wrap">
+    <div class="dest-grid">
+      <a class="dest reveal" href="2027/">
+        <span class="rotulo">Aula online · 11 de janeiro de 2027</span>
+        <h3>O ano que <em>quero viver</em></h3>
+        <p>Uma aula ao vivo para fechar 2026 com gentileza e começar 2027 com o seu ano no papel. R$ 49,90.</p>
+        <span class="btn">Garantir minha vaga</span>
+      </a>
+      <a class="dest reveal" href="porvir/">
+        <span class="rotulo">Experiência presencial · 2ª edição</span>
+        <h3>Porvir <em>2</em></h3>
+        <p>A primeira edição aconteceu em 5 de dezembro. A segunda vem em 2027. Entre para a lista de espera e seja avisada primeiro.</p>
+        <span class="btn linha">Entrar na lista de espera</span>
+      </a>
     </div>
   </div>
 </section>
