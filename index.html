@@ -129,6 +129,46 @@ h2 em{font-style:italic}
 .breve h2{font-size:clamp(1.8rem,4vw,2.5rem);margin:.4em 0 .5em}
 .breve p{color:var(--cafe-2);max-width:30em;margin:0 auto 30px}
 
+/* destaques */
+.destaques{padding:0 0 90px}
+.dest-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dest{position:relative;display:flex;flex-direction:column;background:var(--bege-2);border:1px solid rgba(196,164,122,.6);border-radius:4px;padding:34px 32px;text-decoration:none;transition:transform .25s,box-shadow .25s}
+.dest:hover{transform:translateY(-3px);box-shadow:0 18px 40px -26px rgba(74,52,38,.55)}
+.dest .rotulo{font-size:.64rem;color:var(--oliva)}
+.dest h3{font-size:1.7rem;margin:.35em 0 .3em}
+.dest h3 em{font-style:italic}
+.dest p{color:var(--cafe-2);font-size:.96rem;flex:1;margin-bottom:22px}
+.dest .btn{align-self:flex-start}
+@media (max-width:720px){.dest-grid{grid-template-columns:1fr}.dest{padding:28px 24px}.dest .btn{align-self:stretch}}
+
+.dest-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.dest-link{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--ouro-2);font-weight:500}
+.dest-link:hover{color:var(--cafe)}
+button.btn{border:0;cursor:pointer}
+@media (max-width:720px){.dest-acoes .btn{width:100%}}
+
+/* caixinha de cadastro */
+.caixa{border:0;padding:0;background:transparent;width:min(460px,100% - 32px);max-height:calc(100% - 32px);margin:auto}
+.caixa::backdrop{background:rgba(74,52,38,.45);backdrop-filter:blur(2px)}
+.caixa-in{position:relative;background:var(--bege-2);border:1px solid var(--ouro);border-radius:6px;padding:38px 30px 30px;color:var(--cafe)}
+.caixa .fechar{position:absolute;top:10px;right:12px;width:36px;height:36px;border:0;background:transparent;font-size:1.6rem;line-height:1;color:var(--cafe-2);cursor:pointer}
+.caixa h2{font-size:1.7rem;margin:.35em 0 .3em}
+.caixa h2 em{font-style:italic}
+.caixa .apoio{color:var(--cafe-2);font-size:.95rem;margin-bottom:20px}
+.caixa form{display:grid;gap:14px}
+.caixa label{display:grid;gap:6px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cafe-2);font-weight:500}
+.caixa input[type=text],.caixa input[type=tel],.caixa input[type=email]{font:400 1rem Montserrat,sans-serif;letter-spacing:0;text-transform:none;color:var(--cafe);background:#fff;border:1px solid #e3d3bf;border-radius:4px;padding:.8em .9em;width:100%}
+.caixa input:focus{outline:2px solid var(--ouro);outline-offset:1px;border-color:var(--ouro)}
+.caixa input[aria-invalid]{border-color:#b5523b}
+.caixa .consent{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;letter-spacing:0;text-transform:none;line-height:1.5}
+.caixa .consent input{margin-top:3px;accent-color:var(--cafe);width:16px;height:16px;flex:none}
+.caixa .erro{color:#9d3f2a;font-size:.85rem}
+.caixa .btn{width:100%;margin-top:4px}
+.caixa .seguro{font-size:.75rem;color:var(--cafe-2);text-align:center}
+.caixa .sucesso{text-align:center}
+.caixa .sucesso .btn{margin-top:8px}
+.caixa .sucesso .btn.linha{margin-top:10px}
+
 footer{text-align:center;padding:60px 0 70px}
 footer .marca{display:inline-block;margin-bottom:14px}
 footer p{font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--cafe-2)}
@@ -170,6 +210,28 @@ footer .aviso{max-width:34em;margin:22px auto 0;font-size:.8rem;letter-spacing:0
     <div class="foto-arco reveal">
       <img src="img/camila-bege.webp" alt="Camila Souza sorrindo, de blusa bege" width="900" height="1198">
       <div class="selo"><b>17 mil+</b>pessoas no Instagram</div>
+    </div>
+  </div>
+</section>
+
+<section class="destaques" aria-label="Próximos encontros">
+  <div class="wrap">
+    <div class="dest-grid">
+      <a class="dest reveal" href="2027/">
+        <span class="rotulo">Aula online · 11 de janeiro de 2027</span>
+        <h3>O ano que <em>quero viver</em></h3>
+        <p>Uma aula ao vivo para fechar 2026 com gentileza e começar 2027 com o seu ano no papel. R$ 49,90.</p>
+        <span class="btn">Garantir minha vaga</span>
+      </a>
+      <div class="dest reveal">
+        <span class="rotulo">Experiência presencial · 2027</span>
+        <h3>Porvir, <em>segunda edição</em></h3>
+        <p>A primeira edição aconteceu em 5 de dezembro. A segunda vem em 2027. Entre para a lista de espera e seja avisada primeiro quando as vagas abrirem.</p>
+        <div class="dest-acoes">
+          <button class="btn" type="button" data-abrir="lista-porvir">Entrar na lista de espera</button>
+          <a class="dest-link" href="porvir/">Conheça o Porvir →</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -291,16 +353,81 @@ footer .aviso{max-width:34em;margin:22px auto 0;font-size:.8rem;letter-spacing:0
   </div>
 </section>
 </main>
+<dialog class="caixa" id="lista-porvir" aria-labelledby="lp-titulo">
+  <div class="caixa-in">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar">×</button>
+    <div id="lp-form-area">
+      <span class="rotulo">Lista de espera</span>
+      <h2 id="lp-titulo">Porvir, <em>segunda edição</em></h2>
+      <p class="apoio">Deixe seus dados e seja avisada primeiro quando as vagas da segunda edição abrirem.</p>
+      <form id="lp-form" novalidate>
+        <label for="lp-nome">Seu nome
+          <input type="text" id="lp-nome" name="nome" autocomplete="name" placeholder="Como você gosta de ser chamada" required>
+        </label>
+        <label for="lp-whatsapp">WhatsApp com DDD
+          <input type="tel" id="lp-whatsapp" name="whatsapp" autocomplete="tel" inputmode="tel" placeholder="(61) 90000-0000" required>
+        </label>
+        <label for="lp-email">Seu melhor e-mail
+          <input type="email" id="lp-email" name="email" autocomplete="email" placeholder="voce@email.com" required>
+        </label>
+        <label class="consent" for="lp-consent">
+          <input type="checkbox" id="lp-consent" required>
+          <span>Aceito receber avisos sobre o Porvir e outros encontros da Camila Souza por WhatsApp e e-mail, conforme a <a href="#privacidade">política de privacidade</a>.</span>
+        </label>
+        <p class="erro" id="lp-erro" role="alert" hidden></p>
+        <button class="btn" type="submit" id="lp-enviar">Quero entrar na lista</button>
+        <p class="seguro">Sem spam. Você pode pedir para sair da lista quando quiser.</p>
+      </form>
+    </div>
+    <div class="sucesso" id="lp-sucesso" hidden>
+      <span class="rotulo">Pronto!</span>
+      <h2 id="lp-sucesso-titulo">Você está na lista.</h2>
+      <p class="apoio">Assim que as vagas da segunda edição abrirem, você fica sabendo primeiro. Enquanto isso, conheça como foi o Porvir e acompanhe a Camila no Instagram.</p>
+      <a class="btn" href="porvir/">Conheça o Porvir</a>
+      <a class="btn linha" href="https://instagram.com/camilafasouza" target="_blank" rel="noopener">Seguir @camilafasouza</a>
+    </div>
+  </div>
+</dialog>
+
 
 <footer class="wrap">
   <a class="marca" href="./">Camila Souza</a>
   <p>Brasília · <a href="https://instagram.com/camilafasouza" target="_blank" rel="noopener">@camilafasouza</a></p>
+  <p class="aviso" id="privacidade">Os dados enviados nos formulários deste site (nome, WhatsApp e e-mail) são usados só para avisos sobre os encontros e materiais da Camila Souza. Eles não são vendidos nem compartilhados, e você pode pedir a exclusão a qualquer momento pelo Instagram @camilafasouza, conforme a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).</p>
   <p class="aviso">Conteúdo educativo sobre emoções e comportamento. Não substitui acompanhamento psicológico ou médico. Se você está passando por um momento difícil, ligue para o CVV no 188, a qualquer hora.</p>
 </footer>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// URL do Google Apps Script que grava os cadastros na planilha "Leads · Camila Souza".
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbwD0TfS4apaDp7LbPY3WYRbEskq_k6sMNvJeB5QRqDap9Adgvt9MyeXELGaSrZcDIsX5A/exec";
+(function(){
+  const caixa=document.getElementById('lista-porvir');
+  document.querySelectorAll('[data-abrir="lista-porvir"]').forEach(b=>b.addEventListener('click',()=>{caixa.showModal();document.getElementById('lp-nome').focus();}));
+  caixa.querySelector('[data-fechar]').addEventListener('click',()=>caixa.close());
+  caixa.addEventListener('click',e=>{if(e.target===caixa)caixa.close();});
+  caixa.querySelector('a[href="#privacidade"]').addEventListener('click',()=>caixa.close());
+  if(location.hash==='#lista-de-espera')caixa.showModal();
+  const form=document.getElementById('lp-form'),erro=document.getElementById('lp-erro'),btn=document.getElementById('lp-enviar'),tel=document.getElementById('lp-whatsapp');
+  function mostrarErro(msg,campo){erro.textContent=msg;erro.hidden=false;if(campo){campo.setAttribute('aria-invalid','true');campo.focus();}}
+  tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'').slice(0,11);
+    if(d.length>6)tel.value='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);
+    else if(d.length>2)tel.value='('+d.slice(0,2)+') '+d.slice(2);else tel.value=d;});
+  form.addEventListener('submit',async ev=>{ev.preventDefault();erro.hidden=true;
+    form.querySelectorAll('[aria-invalid]').forEach(el=>el.removeAttribute('aria-invalid'));
+    const nome=document.getElementById('lp-nome'),email=document.getElementById('lp-email'),cons=document.getElementById('lp-consent');
+    const digitos=tel.value.replace(/\D/g,'');
+    if(nome.value.trim().length<2)return mostrarErro('Digite seu nome.',nome);
+    if(digitos.length<10)return mostrarErro('Digite seu WhatsApp com DDD, por exemplo (61) 99999-9999.',tel);
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()))return mostrarErro('Digite um e-mail válido, por exemplo voce@email.com.',email);
+    if(!cons.checked)return mostrarErro('Marque a caixa de autorização para entrar na lista.',cons);
+    btn.disabled=true;btn.textContent='Enviando...';
+    const dados=new URLSearchParams({nome:nome.value.trim(),whatsapp:digitos,email:email.value.trim(),origem:'lista-espera-porvir-2',pagina:location.href});
+    if(ENDPOINT){try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:dados});}catch(e){}}
+    document.getElementById('lp-sucesso-titulo').textContent=nome.value.trim().split(' ')[0]+', você está na lista!';
+    document.getElementById('lp-form-area').hidden=true;document.getElementById('lp-sucesso').hidden=false;});
+})();
 </script>
 </body>
 </html>
