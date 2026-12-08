@@ -141,11 +141,11 @@ h2 em{font-style:italic}
 .dest .btn{align-self:flex-start}
 @media (max-width:720px){.dest-grid{grid-template-columns:1fr}.dest{padding:28px 24px}.dest .btn{align-self:stretch}}
 
-.dest-acoes{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.dest-acoes{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .dest-link{font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;color:var(--ouro-2);font-weight:500}
 .dest-link:hover{color:var(--cafe)}
 button.btn{border:0;cursor:pointer}
-@media (max-width:720px){.dest-acoes .btn{width:100%}}
+@media (max-width:720px){.dest-acoes{align-items:stretch}.dest-acoes .btn{width:100%}.dest-acoes .dest-link{text-align:center}}
 
 /* caixinha de cadastro */
 .caixa{border:0;padding:0;background:transparent;width:min(460px,100% - 32px);max-height:calc(100% - 32px);margin:auto}
