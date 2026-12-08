@@ -27,6 +27,7 @@ h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;line-heigh
 .btn:hover{background:#5d4433;transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(74,52,38,.7)}
 .btn.linha{background:transparent;color:var(--cafe);border:1px solid var(--ouro)}
 .btn.linha:hover{background:var(--bege-2)}
+button.btn{border:0;cursor:pointer}
 .arco-sep{display:block;width:260px;max-width:70%;height:22px;margin:30px auto}
 
 /* topo */
@@ -194,7 +195,7 @@ footer .aviso{max-width:34em;margin:22px auto 0;font-size:.8rem;letter-spacing:0
         <li>Investimento<b>R$ 49,90</b></li>
       </ul>
       <div class="acoes reveal">
-        <a class="btn" href="https://instagram.com/camilafasouza" target="_blank" rel="noopener">Garantir minha vaga</a>
+        <button class="btn" type="button" data-inscricao>Garantir minha vaga</button>
         <a class="btn linha" href="#levar">O que você leva</a>
       </div>
     </div>
@@ -273,7 +274,7 @@ footer .aviso{max-width:34em;margin:22px auto 0;font-size:.8rem;letter-spacing:0
       <span class="rotulo">Segunda, 11 de janeiro de 2027 · R$ 49,90</span>
       <h2>Qual é o ano que <em>você</em> quer viver?</h2>
       <p>O horário e o link de inscrição serão divulgados no Instagram. Siga a Camila para garantir a sua vaga.</p>
-      <a class="btn" href="https://instagram.com/camilafasouza" target="_blank" rel="noopener">Garantir minha vaga</a>
+      <button class="btn" type="button" data-inscricao>Garantir minha vaga</button>
     </div></div>
   </div>
 </section>
@@ -289,5 +290,6 @@ footer .aviso{max-width:34em;margin:22px auto 0;font-size:.8rem;letter-spacing:0
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
+<script src="../inscricao-2027.js" defer></script>
 </body>
 </html>
