@@ -1,13 +1,10 @@
 /* Caixinha de inscrição da aula "O ano que quero viver" (11/01/2027).
    Usada na página principal e em /2027. Qualquer elemento com
    data-inscricao abre a caixa; o endereço com #inscricao também.
-   1) a pessoa preenche nome, WhatsApp e e-mail (vai para a planilha de leads);
-   2) aparecem as formas de pagamento: cartão (link InfinitePay) ou Pix. */
+   A aula é gratuita: a pessoa preenche nome, WhatsApp e e-mail (vai para a
+   planilha de leads) e vê a confirmação da inscrição. */
 (function(){
   const ENDPOINT = "https://script.google.com/macros/s/AKfycbwD0TfS4apaDp7LbPY3WYRbEskq_k6sMNvJeB5QRqDap9Adgvt9MyeXELGaSrZcDIsX5A/exec";
-  const LINK_CARTAO = "https://link.infinitepay.io/camilafasouza1511/VC1D-PTql5J8qcQ-49,90";
-  const CHAVE_PIX = "01054786100";
-  const VALOR = "R$ 49,90";
   const INSTAGRAM = "https://instagram.com/camilafasouza";
 
   const css = `
@@ -29,17 +26,10 @@
 .insc .btn{width:100%;margin-top:4px;border:0;cursor:pointer}
 .insc .btn.linha{border:1px solid var(--ouro)}
 .insc .seguro{font-size:.75rem;color:var(--cafe-2);text-align:center;line-height:1.6}
-.insc .resumo{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #e3d3bf;border-bottom:1px solid #e3d3bf;padding:12px 0;margin-bottom:18px;font-size:.9rem;color:var(--cafe-2)}
-.insc .resumo{gap:14px}
-.insc .resumo strong{font:400 1.35rem "Playfair Display",Georgia,serif;color:var(--cafe);white-space:nowrap}
-.insc .opcoes{display:grid;gap:12px}
-.insc .pix{display:none;margin-top:6px;background:#fff;border:1px solid #e3d3bf;border-radius:4px;padding:18px;text-align:center}
-.insc .pix.on{display:block}
-.insc .pix small{display:block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--cafe-2)}
-.insc .pix code{display:block;font:500 1.25rem/1.4 Montserrat,sans-serif;letter-spacing:.06em;margin:6px 0 12px;word-break:break-all}
-.insc .pix p{font-size:.85rem;color:var(--cafe-2);line-height:1.6;margin-top:12px}
-.insc .pix a{color:var(--cafe)}
-.insc .copiar{padding:.8em 1.4em;font-size:.68rem}
+.insc .ok{text-align:center}
+.insc .data{display:grid;gap:2px;border-top:1px solid #e3d3bf;border-bottom:1px solid #e3d3bf;padding:14px 0;margin-bottom:20px}
+.insc .data strong{font:400 1.2rem "Playfair Display",Georgia,serif}
+.insc .data span{font-size:.8rem;color:var(--cafe-2)}
 `;
 
   const html = `
@@ -49,7 +39,7 @@
     <div id="insc-passo1">
       <span class="rotulo">Aula online · 11 de janeiro de 2027</span>
       <h2 id="insc-titulo">O ano que <em>quero viver</em></h2>
-      <p class="apoio">Preencha seus dados para garantir sua vaga. Na próxima tela você escolhe como pagar.</p>
+      <p class="apoio">A aula é gratuita. Deixe seus dados para garantir sua vaga e receber o link de acesso e os materiais para imprimir.</p>
       <form id="insc-form" novalidate>
         <label for="insc-nome">Seu nome
           <input type="text" id="insc-nome" autocomplete="name" placeholder="Como você gosta de ser chamada" required>
@@ -62,28 +52,19 @@
         </label>
         <label class="consent" for="insc-consent">
           <input type="checkbox" id="insc-consent" required>
-          <span>Aceito receber as informações da aula e outros avisos da Camila Souza por WhatsApp e e-mail.</span>
+          <span>Aceito receber o link da aula, os materiais e outros avisos da Camila Souza por WhatsApp e e-mail.</span>
         </label>
         <p class="erro" id="insc-erro" role="alert" hidden></p>
-        <button class="btn" type="submit" id="insc-enviar">Continuar para o pagamento</button>
+        <button class="btn" type="submit" id="insc-enviar">Quero minha vaga gratuita</button>
         <p class="seguro">Seus dados ficam só com a Camila. Sem spam.</p>
       </form>
     </div>
-    <div id="insc-passo2" hidden>
-      <span class="rotulo">Pagamento</span>
-      <h2 id="insc-ola">Falta pouco!</h2>
-      <p class="apoio">Escolha como prefere pagar. Após efetuar o pagamento, a sua inscrição está garantida e o link da aula chega no seu WhatsApp e no seu e-mail.</p>
-      <div class="resumo"><span>O ano que quero viver · 11/01/2027</span><strong>${VALOR}</strong></div>
-      <div class="opcoes">
-        <a class="btn" id="insc-cartao" href="${LINK_CARTAO}" target="_blank" rel="noopener">Pagar com cartão de crédito</a>
-        <button class="btn linha" type="button" id="insc-pix-btn" aria-expanded="false" aria-controls="insc-pix">Pagar com Pix</button>
-        <div class="pix" id="insc-pix">
-          <small>Chave Pix</small>
-          <code id="insc-chave">${CHAVE_PIX}</code>
-          <button class="btn linha copiar" type="button" id="insc-copiar">Copiar chave</button>
-          <p>Valor: <strong>${VALOR}</strong>. Após efetuar o pagamento, a sua inscrição está garantida. Perto da aula, você recebe o link de acesso no seu WhatsApp e no seu e-mail.</p>
-        </div>
-      </div>
+    <div id="insc-passo2" class="ok" hidden>
+      <span class="rotulo">Inscrição confirmada</span>
+      <h2 id="insc-ola">Sua vaga está garantida!</h2>
+      <p class="apoio">Perto da aula, você recebe no seu WhatsApp e no seu e-mail o link de acesso e os materiais para imprimir. Até lá, acompanhe a Camila no Instagram.</p>
+      <p class="data"><strong>Segunda, 11 de janeiro de 2027</strong><span>Aula online e ao vivo</span></p>
+      <a class="btn" href="${INSTAGRAM}" target="_blank" rel="noopener">Seguir @camilafasouza</a>
     </div>
   </div>
 </dialog>`;
@@ -118,14 +99,10 @@
       erro.hidden=true;btn.disabled=true;btn.textContent='Enviando…';
       const dados=new URLSearchParams({nome:nome.value.trim(),whatsapp:dig,email:email.value.trim(),origem:'inscricao-aula-2027',pagina:location.href});
       try{await fetch(ENDPOINT,{method:'POST',mode:'no-cors',body:dados});}catch(_){}
-      $('insc-ola').textContent=nome.value.trim().split(' ')[0]+', falta pouco!';
+      $('insc-ola').textContent=nome.value.trim().split(' ')[0]+', sua vaga está garantida!';
       $('insc-passo1').hidden=true;$('insc-passo2').hidden=false;
     });
 
-    $('insc-pix-btn').addEventListener('click',()=>{const p=$('insc-pix');const on=p.classList.toggle('on');$('insc-pix-btn').setAttribute('aria-expanded',on);});
-    $('insc-copiar').addEventListener('click',async()=>{const b=$('insc-copiar');
-      try{await navigator.clipboard.writeText(CHAVE_PIX);}catch(_){const r=document.createRange();r.selectNodeContents($('insc-chave'));const s=getSelection();s.removeAllRanges();s.addRange(r);document.execCommand('copy');}
-      b.textContent='Chave copiada!';setTimeout(()=>b.textContent='Copiar chave',2500);});
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',iniciar);else iniciar();
 })();
