@@ -45,7 +45,7 @@
           <input type="text" id="insc-nome" autocomplete="name" placeholder="Como você gosta de ser chamada" required>
         </label>
         <label for="insc-whatsapp">WhatsApp com DDD
-          <input type="tel" id="insc-whatsapp" autocomplete="tel" inputmode="tel" placeholder="(61) 90000-0000" required>
+          <input type="tel" id="insc-whatsapp" autocomplete="tel" inputmode="tel" placeholder="(61) 99999-9999" required>
         </label>
         <label for="insc-email">Seu melhor e-mail
           <input type="email" id="insc-email" autocomplete="email" placeholder="voce@email.com" required>
@@ -81,18 +81,18 @@
     cx.addEventListener('click',e=>{if(e.target===cx)cx.close();});
 
     const tel=$('insc-whatsapp');
-    tel.addEventListener('input',()=>{let d=tel.value.replace(/\D/g,'').slice(0,11),f=d;
-      if(d.length>2)f='('+d.slice(0,2)+') '+d.slice(2);
-      if(d.length>7)f='('+d.slice(0,2)+') '+d.slice(2,d.length-4)+'-'+d.slice(-4);
-      tel.value=f;});
+    const mascara=function(v){let d=v.replace(/\D/g,'');if(d.length>11&&d.startsWith('55'))d=d.slice(2);d=d.slice(0,11);
+      if(!d.length)return '';if(d.length<=2)return '('+d;
+      let f='('+d.slice(0,2)+') '+d.slice(2,7);if(d.length>7)f+='-'+d.slice(7);return f;};
+    tel.addEventListener('input',()=>{tel.value=mascara(tel.value);});
 
     $('insc-form').addEventListener('submit',async e=>{
       e.preventDefault();
       const nome=$('insc-nome'),email=$('insc-email'),cons=$('insc-consent'),erro=$('insc-erro'),btn=$('insc-enviar');
       [nome,tel,email].forEach(i=>i.removeAttribute('aria-invalid'));
-      const dig=tel.value.replace(/\D/g,'');let msg='',campo=null;
+      let dig=tel.value.replace(/\D/g,'');if(dig.length>11&&dig.startsWith('55'))dig=dig.slice(2);let msg='',campo=null;
       if(nome.value.trim().length<2){msg='Digite seu nome.';campo=nome;}
-      else if(dig.length<10){msg='Digite seu WhatsApp com DDD.';campo=tel;}
+      else if(dig.length!==11||dig[2]!=='9'){msg='Digite seu WhatsApp com DDD e o 9 na frente, por exemplo (61) 99999-9999.';campo=tel;}
       else if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())){msg='Digite um e-mail válido.';campo=email;}
       else if(!cons.checked){msg='Marque a caixinha de autorização para continuar.';}
       if(msg){erro.textContent=msg;erro.hidden=false;if(campo){campo.setAttribute('aria-invalid','true');campo.focus();}return;}
